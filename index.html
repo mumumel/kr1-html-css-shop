@@ -12,22 +12,23 @@
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
-<body>
-  <header>
-    <div class="site-header">
-    <a class="site-logo" href="index.html">ShopProject</a>
 
-    <nav class="site-nav" aria-label="Основная навигация">
-      <ul class="site-nav__list">
-        <li><a href="index.html">Главная</a></li>
-        <li><a href="catalog.html">Каталог</a></li>
-        <li><a href="contacts.html">Контакты</a></li>
-        <li><a href="index.html#advantages">Преимущества</a></li>
-        <li><a href="index.html#popular">Популярные товары</a></li>
-        <li><a href="index.html#contacts">Обратная связь</a></li>
-      </ul>
-    </nav>
-  </div>
+<body>
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="site-header__logo" href="index.html">ShopProject</a>
+
+      <nav class="site-nav" aria-label="Основная навигация">
+        <ul class="site-nav__list">
+          <li><a href="index.html">Главная</a></li>
+          <li><a href="catalog.html">Каталог</a></li>
+          <li><a href="contacts.html">Контакты</a></li>
+          <li><a href="index.html#advantages">Преимущества</a></li>
+          <li><a href="index.html#popular">Популярные товары</a></li>
+          <li><a href="index.html#contacts">Обратная связь</a></li>
+        </ul>
+      </nav>
+    </div>
   </header>
 
   <main>
@@ -56,29 +57,41 @@
       <h2>Популярные товары</h2>
 
       <div class="products-grid">
-        <article class="product-card">
-          <h3>Товар 1</h3>
-          <p>Краткое описание учебного товара.</p>
-          <p>Цена: 1000 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Товар 1">
+        <article class="product-card product-card--featured">
+          <h3 class="product-card__title">Товар 1</h3>
+          <p class="product-card__description">Краткое описание учебного товара.</p>
+          <p class="product-card__price">Цена: 1000 руб.</p>
+          <button 
+            class="button product-card__button" 
+            type="button" 
+            data-product="Товар 1"
+          >
             Заказать
           </button>
         </article>
 
-        <article class="product-card">
-          <h3>Товар 2</h3>
-          <p>Краткое описание учебного товара.</p>
-          <p>Цена: 1500 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Товар 2">
+        <article class="product-card product-card--featured">
+          <h3 class="product-card__title">Товар 2</h3>
+          <p class="product-card__description">Краткое описание учебного товара.</p>
+          <p class="product-card__price">Цена: 1500 руб.</p>
+          <button 
+            class="button product-card__button"
+            type="button" 
+            data-product="Товар 2"
+          >
             Заказать
           </button>
         </article>
 
-        <article class="product-card">
-          <h3>Товар 3</h3>
-          <p>Краткое описание учебного товара.</p>
-          <p>Цена: 2000 руб.</p>
-          <button class="button product-card__button" type="button" data-product="Товар 3">
+        <article class="product-card product-card--featured">
+          <h3 class="product-card__title">Товар 3</h3>
+          <p class="product-card__description">Краткое описание учебного товара.</p>
+          <p class="product-card__price">Цена: 2000 руб.</p>
+          <button 
+            class="button product-card__button" 
+            type="button" 
+            data-product="Товар 3"
+          >
             Заказать
           </button>
         </article>
@@ -106,8 +119,8 @@
     <form class="order-form" id="order-form" action="#" method="post" novalidate>
       <input id="selected-product" name="selected-product" type="hidden">
 
-      <div class="form-field">
-        <label for="order-name">Имя</label>
+      <div class="order-form_field">
+        <label class="order-form__label" for="order-name">Имя</label>
         <input
           id="order-name"
           name="name"
@@ -119,8 +132,8 @@
         >
       </div>
 
-      <div class="form-field">
-        <label for="order-email">E-mail</label>
+      <div class="order-form_field">
+        <label class="order-form__label" for="order-email">E-mail</label>
         <input
           id="order-email"
           name="email"
@@ -131,8 +144,8 @@
         >
       </div>
 
-      <div class="form-field">
-        <label for="order-phone">Телефон</label>
+      <div class="order-form_field">
+        <label class="order-form__label" for="order-phone">Телефон</label>
         <input
           id="order-phone"
           name="phone"
@@ -142,11 +155,10 @@
           pattern="^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$"
           required
         >
-        <small>Формат: +7 (900) 000-00-00</small>
       </div>
 
-      <div class="form-field">
-        <label for="order-date">Дата связи</label>
+      <div class="order-form_field">
+        <label class="order-form__label" for="order-date">Дата связи</label>
         <input
           id="order-date"
           name="date"
@@ -154,8 +166,8 @@
         >
       </div>
 
-      <div class="form-field">
-        <label for="order-topic">Тема заявки</label>
+      <div class="order-form_field">
+        <label class="order-form__label" for="order-topic">Тема заявки</label>
         <select id="order-topic" name="topic" required>
           <option value="">Выберите тему</option>
           <option value="product">Заказ товара</option>
@@ -164,8 +176,8 @@
         </select>
       </div>
 
-      <div class="form-field">
-        <label for="order-comment">Комментарий</label>
+      <div class="order-form_field">
+        <label class="order-form__label" for="order-comment">Комментарий</label>
         <textarea
           id="order-comment"
           name="comment"
@@ -174,8 +186,8 @@
         ></textarea>
       </div>
 
-      <div class="form-field form-field--checkbox">
-        <label>
+      <div class="order-form_field order-form_field--checkbox">
+        <label class="order-form__label">
           <input
             id="order-agreement"
             name="agreement"
@@ -186,9 +198,9 @@
         </label>
       </div>
 
-      <div class="form-actions">
-        <button type="button" id="close-order-dialog">Закрыть</button>
-        <button type="submit">Отправить заявку</button>
+      <div class="order-form_actions">
+        <button class="button button--primary" type="submit">Отправить заявку</button>
+        <button class="button button--secondary" type="button" id="close-order-dialog">Закрыть</button>
       </div>
     </form>
   </dialog>
