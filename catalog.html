@@ -5,10 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Каталог товаров учебного интернет-магазина.">
   <meta property="og:type" content="website">
-  <meta property="og:title" content="Контакты — Учебный интернет-магазин">
-  <meta property="og:description" content="Контактная информация учебного интернет-магазина.">
+  <meta property="og:title" content="Каталог — Учебный интернет-магазин">
+  <meta property="og:description" content="Каталог товаров учебного интернет-магазина.">
   <meta property="og:image" content="https://mumumel.github.io/kr1-html-css-shop/images/preview.jpg">
-  <meta property="og:url" content="https://mumumel.github.io/kr1-html-css-shop/contacts.html">
+  <meta property="og:url" content="https://mumumel.github.io/kr1-html-css-shop/catalog.html">
   <title>Каталог товаров — Учебный интернет-магазин</title>
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -19,12 +19,13 @@
 
       <nav class="site-nav" aria-label="Основная навигация">
         <ul class="site-nav__list">
-          <li><a href="index.html">Главная</a></li>
-          <li><a href="catalog.html">Каталог</a></li>
-          <li><a href="contacts.html">Контакты</a></li>
-          <li><a href="index.html#advantages">Преимущества</a></li>
-          <li><a href="index.html#popular">Популярные товары</a></li>
-          <li><a href="index.html#contacts">Обратная связь</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html">Главная</a></li>
+          <li class="site-nav__item"><a class="site-nav__link site-nav__link--active" href="catalog.html">Каталог</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="product.html">Товар</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="order.html">Заказ</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="contacts.html">Контакты</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#advantages">Преимущества</a></li>
+          <li class="site-nav__item"><a class="site-nav__link" href="index.html#popular">Популярные товары</a></li>
         </ul>
       </nav>
     </div>
@@ -33,98 +34,100 @@
   <main>
     <nav class="breadcrumbs" aria-label="Хлебные крошки">
       <a class="breadcrumbs__link" href="index.html">Главная</a>
-      <span class="breadcrumbs__current">Контакты</span>
+      <span class="breadcrumbs__current">Каталог</span>
     </nav>
 
     <section class="section">
       <h1>Каталог товаров</h1>
       <p>
         На этой странице представлен учебный каталог товаров.
-        В дальнейшем здесь будут добавлены сортировка и более
-        подробные карточки.
+        В дальнейшем здесь будут добавлены сортировка.
       </p>
     </section>
 
-    <section class="catalog-layout">
+    <div class="catalog-layout">
       <aside class="catalog-filters">
         <h2>Фильтры</h2>
-
         <form class="filters-form" action="#" method="get">
           <fieldset>
             <legend>Категория</legend>
-
-            <label>
-              <input type="checkbox" name="category" value="all">
-              Все товары
-            </label>
-
-            <label>
-              <input type="checkbox" name="category" value="popular">
-              Популярные
-            </label>
-
-            <label>
-              <input type="checkbox" name="category" value="new">
-              Новинки
-            </label>
+            <label><input type="checkbox" name="category" value="all"> Все товары</label>
+            <label><input type="checkbox" name="category" value="popular"> Популярные</label>
+            <label><input type="checkbox" name="category" value="new"> Новинки</label>
           </fieldset>
 
           <fieldset>
             <legend>Цена</legend>
-
             <label for="price-from">От</label>
             <input id="price-from" name="price-from" type="number" min="0" placeholder="0">
-
             <label for="price-to">До</label>
             <input id="price-to" name="price-to" type="number" min="0" placeholder="5000">
           </fieldset>
 
-          <button class="button" type="submit">Применить</button>
+          <button class="button button--primary" type="submit">Применить</button>
         </form>
       </aside>
 
-      <section class="section">
+      <section class="catalog-products">
         <h2>Список товаров</h2>
 
         <div class="products-grid">
           <article class="product-card product-card--featured">
-            <h3 class="product-card__title">Товар 1</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1000 руб.</p>
-            <a 
-              class="button" 
-              href="index.html#popular"
+            <span class="product-card__badge" data-type="hit">Хит</span>
+
+            <img
+              class="product-card__image"
+              src="images/product-1.jpg"
+              alt="Аркана на DrowRanger — скин для героя Dota 2"
+              width="200"
+              height="150"
+              loading="lazy"
             >
-              Подробнее
-            </a>
+
+            <h3 class="product-card__title">Аркана на DrowRanger</h3>
+            <p class="product-card__description">Красивый скин на самую лучшую женщину в игре.</p>
+            <p class="product-card__price">Цена: 7429 руб.</p>
+            <a class="button button--primary product-card__button" href="product.html?id=1">Подробнее</a>
+          </article>
+
+          <article class="product-card product-card--discount">
+            <span class="product-card__badge" data-type="discount">Скидка</span>
+
+            <img
+              class="product-card__image"
+              src="images/product-2.jpg"
+              alt="Аркана на RUDGE — скин для героя Dota 2"
+              width="200"
+              height="150"
+              loading="lazy"
+            >
+            
+            <h3 class="product-card__title">Аркана на RUDGE</h3>
+            <p class="product-card__description">Мы создали аркану на Вашего самого любимого героя! Ради такого не жалко денег)</p>
+            <p class="product-card__price">Цена: 99999 руб.</p>
+            <a class="button button--primary product-card__button" href="product.html?id=2">Подробнее</a>
           </article>
 
           <article class="product-card product-card--featured">
-            <h3 class="product-card__title">Товар 2</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 1500 руб.</p>
-            <a 
-              class="button" 
-              href="index.html#popular"
-            >
-              Подробнее
-            </a>
-          </article>
+            <span class="product-card__badge" data-type="new">Новинка</span>
 
-          <article class="product-card product-card--featured">
-            <h3 class="product-card__title">Товар 3</h3>
-            <p class="product-card__description">Краткое описание учебного товара.</p>
-            <p class="product-card__price">Цена: 2000 руб.</p>
-            <a 
-              class="button" 
-              href="index.html#popular"
+            <img
+              class="product-card__image"
+              src="images/product-3.jpg"
+              alt="Аркана на TideHunter — скин для героя Dota 2"
+              width="200"
+              height="150"
+              loading="lazy"
             >
-              Подробнее
-            </a>
+
+            <h3 class="product-card__title">Аркана на TideHunter</h3>
+            <p class="product-card__description">Не плохой выбор для противостояния Kunkka.</p>
+            <p class="product-card__price">Цена: 5200 руб.</p>
+            <a class="button button--primary product-card__button" href="product.html?id=3">Подробнее</a>
           </article>
         </div>
       </section>
-    </section>
+    </div>
   </main>
 
   <footer>
